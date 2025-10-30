@@ -27,6 +27,7 @@
         <thead>
           <tr>
             <th>Area</th>
+            <th>Approved Budget</th>
             <th>Used Budget</th>
             <th>Available Budget</th>
           </tr>
@@ -34,31 +35,37 @@
         <tbody>
           <tr>
             <td class="area-label">Positioning</td>
+            <td><input type="number" min="0" step="0.01" name="approved_Positioning" required></td>
             <td><input type="number" min="0" step="0.01" name="used_Positioning" required></td>
             <td><input type="number" min="0" step="0.01" name="avail_Positioning" required></td>
           </tr>
           <tr>
             <td class="area-label">Upskilling</td>
+            <td><input type="number" min="0" step="0.01" name="approved_Upskilling" required></td>
             <td><input type="number" min="0" step="0.01" name="used_Upskilling" required></td>
             <td><input type="number" min="0" step="0.01" name="avail_Upskilling" required></td>
           </tr>
           <tr>
             <td class="area-label">Business Acumen</td>
+            <td><input type="number" min="0" step="0.01" name="approved_BusinessAcumen" required></td>
             <td><input type="number" min="0" step="0.01" name="used_BusinessAcumen" required></td>
             <td><input type="number" min="0" step="0.01" name="avail_BusinessAcumen" required></td>
           </tr>
           <tr>
             <td class="area-label">Purpose</td>
+            <td><input type="number" min="0" step="0.01" name="approved_Purpose" required></td>
             <td><input type="number" min="0" step="0.01" name="used_Purpose" required></td>
             <td><input type="number" min="0" step="0.01" name="avail_Purpose" required></td>
           </tr>
           <tr>
             <td class="area-label">DSO</td>
+            <td><input type="number" min="0" step="0.01" name="approved_DSO" required></td>
             <td><input type="number" min="0" step="0.01" name="used_DSO" required></td>
             <td><input type="number" min="0" step="0.01" name="avail_DSO" required></td>
           </tr>
           <tr>
             <td class="area-label">GBS Events</td>
+            <td><input type="number" min="0" step="0.01" name="approved_GBSEvents" required></td>
             <td><input type="number" min="0" step="0.01" name="used_GBSEvents" required></td>
             <td><input type="number" min="0" step="0.01" name="avail_GBSEvents" required></td>
           </tr>
@@ -82,8 +89,9 @@
         { key: 'DSO', label: 'DSO' },
         { key: 'GBSEvents', label: 'GBS Events' }
       ];
-      let html = '<h2>Budget Summary</h2><table><tr><th>Area</th><th>Used</th><th>Available</th><th>Status</th></tr>';
+      let html = '<h2>Budget Summary</h2><table><tr><th>Area</th><th>Approved</th><th>Used</th><th>Available</th><th>Status</th></tr>';
       areas.forEach(area => {
+        const approved = parseFloat(form['approved_' + area.key].value) || 0;
         const used = parseFloat(form['used_' + area.key].value) || 0;
         const avail = parseFloat(form['avail_' + area.key].value) || 0;
         let status = '';
@@ -94,7 +102,7 @@
         } else {
           status = '<span style="color:green;">OK</span>';
         }
-        html += `<tr><td>${area.label}</td><td>${used.toFixed(2)}</td><td>${avail.toFixed(2)}</td><td>${status}</td></tr>`;
+        html += `<tr><td>${area.label}</td><td>${approved.toFixed(2)}</td><td>${used.toFixed(2)}</td><td>${avail.toFixed(2)}</td><td>${status}</td></tr>`;
       });
       html += '</table>';
       document.getElementById('results').innerHTML = html;
